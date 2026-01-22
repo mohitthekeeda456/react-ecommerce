@@ -1,18 +1,18 @@
 import axios from 'axios';
 import { useEffect,useState } from 'react';
 import { Header } from "../components/Header";
-import { products } from "../../starting-code/data/products";
+// import { products } from "../../starting-code/data/products";
 import "./HomePage.css";
 export function HomePage() {
   const [products,setProducts]=useState([]);
   const [cart,setCart]=useState([]);
   useEffect(()=>{
-    axios.get('http://localhost:3000/api/products')
+    axios.get('/api/products')
       .then((response)=>{
         setProducts(response.data);
       });
 
-    axios.get('http://localhost:3000/api/cart-items')
+    axios.get('/api/cart-items')
       .then((response)=>{
         setCart(response.data);
       })
