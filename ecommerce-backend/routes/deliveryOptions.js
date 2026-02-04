@@ -13,6 +13,7 @@ router.get('/', async (req, res) => {
       const deliveryTimeMs = Date.now() + option.deliveryDays * 24 * 60 * 60 * 1000;
       return {
         ...option.toJSON(),
+        Id: option.id,
         estimatedDeliveryTimeMs: deliveryTimeMs
       };
     });
