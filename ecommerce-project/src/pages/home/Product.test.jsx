@@ -1,13 +1,18 @@
-import { it, expect, describe, vi } from 'vitest';
+import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { Product } from './Product';
 import { render , screen} from '@testing-library/react';
 import axios from 'axios';
 import userEvent from '@testing-library/user-event'
 vi.mock('axios');
 describe('Product component', () => {
-  it('details the product details correctly', () => {
-    const product = {
-      id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+
+   let product;
+
+    let loadCart;
+
+    beforeEach(()=>{
+      product={
+        id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
       image: "images/products/intermediate-composite-basketball.jpg",
       name: "Intermediate Size Basketball",
       rating: {
@@ -16,9 +21,13 @@ describe('Product component', () => {
       },
       priceCents: 2095,
       keywords: ["sports", "basketballs"]
-    };
+      }
+      loadCart = vi.fn();
+    })
 
-    const loadCart = vi.fn();
+
+  it('details the product details correctly', () => {
+   
 
     render(<Product product={product} loadCart={loadCart} />);
 
@@ -47,19 +56,6 @@ describe('Product component', () => {
 
 
     it('adds a product to the cart',async ()=>{
-          const product = {
-      id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
-      image: "images/products/intermediate-composite-basketball.jpg",
-      name: "Intermediate Size Basketball",
-      rating: {
-        stars: 4,
-        count: 127
-      },
-      priceCents: 2095,
-      keywords: ["sports", "basketballs"]
-    };
-
-    const loadCart = vi.fn();
 
     render(<Product product={product} loadCart={loadCart} />);
 
